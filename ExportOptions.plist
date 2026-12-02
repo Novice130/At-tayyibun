@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
+<!-- Export options for the prod app (com.attayyibun.attayyibun), used by
+     apps/mobile/scripts/upload_to_testflight.sh. Automatic signing: with
+     -allowProvisioningUpdates and the App Store Connect API key, Xcode fetches
+     an App Store profile that carries the Push and Associated Domains
+     capabilities. The old manual "Chinese_model" profile had neither. -->
 <dict>
     <key>method</key>
     <string>app-store-connect</string>
     <key>teamID</key>
     <string>TT3HQ774N4</string>
     <key>signingStyle</key>
-    <string>manual</string>
-    <key>provisioningProfiles</key>
-    <dict>
-        <key>com.attayyibun.attayyibun</key>
-        <string>Chinese_model</string>
-    </dict>
+    <string>automatic</string>
     <key>uploadSymbols</key>
     <true/>
     <key>manageAppVersionAndBuildNumber</key>
