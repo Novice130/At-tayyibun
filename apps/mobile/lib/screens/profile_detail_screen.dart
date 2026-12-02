@@ -79,13 +79,19 @@ class _ProfileDetailScreenState extends ConsumerState<ProfileDetailScreen> {
   Future<void> _sendRequest() async {
     setState(() => _busy = true);
     HapticFeedback.mediumImpact();
+    // `ref` is unusable once the member leaves this screen mid-request, but the
+    // request lists still need refreshing, so invalidate through the container.
+    final container = ProviderScope.containerOf(context, listen: false);
     try {
       await ref.read(requestsRepositoryProvider).send(widget.publicId);
-      ref.invalidate(activeRequestProvider);
-      ref.invalidate(outgoingRequestsProvider);
+      container
+        ..invalidate(activeRequestProvider)
+        ..invalidate(outgoingRequestsProvider);
+      if (!mounted) return;
       await _load();
       _toast('Request sent. You will get an email when they respond.');
     } on ApiException catch (e) {
+      if (!mounted) return;
       if (e.isConflict) {
         await _load();
         _toast('You already have a pending request. Cancel it to send another.');
@@ -101,10 +107,13 @@ class _ProfileDetailScreenState extends ConsumerState<ProfileDetailScreen> {
     final id = _active?.id;
     if (id == null) return;
     setState(() => _busy = true);
+    final container = ProviderScope.containerOf(context, listen: false);
     try {
       await ref.read(requestsRepositoryProvider).cancel(id);
-      ref.invalidate(activeRequestProvider);
-      ref.invalidate(outgoingRequestsProvider);
+      container
+        ..invalidate(activeRequestProvider)
+        ..invalidate(outgoingRequestsProvider);
+      if (!mounted) return;
       await _load();
       _toast('Request cancelled. You can now send a new one.');
     } on ApiException catch (e) {

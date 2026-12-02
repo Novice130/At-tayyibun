@@ -31,8 +31,8 @@ class InfoRequest {
     return InfoRequest(
       id: json['id'] as String,
       status: json['status'] as String? ?? 'PENDING',
-      createdAt: DateTime.tryParse(json['createdAt']?.toString() ?? ''),
-      expiresAt: DateTime.tryParse(json['expiresAt']?.toString() ?? ''),
+      createdAt: parseApiTimestamp(json['createdAt']),
+      expiresAt: parseApiTimestamp(json['expiresAt']),
       contactState: json['contactState'] as String?,
       counterpart: party == null
           ? null
@@ -111,3 +111,21 @@ class RequestParty {
 
 String? _nonEmpty(Object? value) =>
     value is String && value.trim().isNotEmpty ? value : null;
+
+final _zoneSuffix = RegExp(r'(z|[+-]\d\d(:?\d\d)?)$', caseSensitive: false);
+
+/// Parses an API timestamp as UTC.
+///
+/// The database columns are `timestamp without time zone` holding UTC, and the
+/// API sends them as-is (`2026-12-02 18:30:55.084`). Dart reads a string
+/// without a zone as local time, which put every request time off by the
+/// device's UTC offset (US devices saw them in the future). A string that does
+/// carry a zone (`Z`, `+05:30`) is honoured. Returns UTC; call `toLocal()`
+/// before showing a wall-clock time.
+DateTime? parseApiTimestamp(Object? value) {
+  final s = value?.toString().trim() ?? '';
+  if (s.isEmpty) return null;
+  final hasTime = s.length > 10 && (s[10] == 'T' || s[10] == ' ');
+  final hasZone = hasTime && _zoneSuffix.hasMatch(s.substring(11));
+  return DateTime.tryParse(hasTime && !hasZone ? '${s}Z' : s)?.toUtc();
+}
