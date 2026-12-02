@@ -7,6 +7,7 @@ import helmet from 'helmet';
 import * as cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import { rejectForeignOrigin } from './common/http/foreign-origin';
 
 async function bootstrap() {
   try {
@@ -50,6 +51,7 @@ async function bootstrap() {
     // (Flutter) send no Origin header and are unaffected. Any other browser
     // origin is refused before credentials are ever considered.
     const allowedOrigins = [webUrl];
+    app.use(rejectForeignOrigin(allowedOrigins));
     app.enableCors({
       origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
         if (!origin || allowedOrigins.includes(origin)) {
