@@ -17,6 +17,7 @@ import { NotificationsModule } from "./modules/notifications/notifications.modul
 // Guards & Interceptors
 import { BetterAuthGuard } from "./common/guards/better-auth.guard";
 import { AuditLogInterceptor } from "./common/interceptors/audit-log.interceptor";
+import { UtcTimestampsInterceptor } from "./common/interceptors/utc-timestamps.interceptor";
 import { OriginCheckMiddleware } from "./common/middleware/origin-check.middleware";
 import { AppThrottlerGuard } from "./common/guards/app-throttler.guard";
 import { createLoadtestSkipIf } from "./common/loadtest/loadtest-bypass";
@@ -120,6 +121,10 @@ import { createLoadtestSkipIf } from "./common/loadtest/loadtest-bypass";
     {
       provide: APP_INTERCEPTOR,
       useClass: AuditLogInterceptor,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: UtcTimestampsInterceptor,
     },
   ],
 })
