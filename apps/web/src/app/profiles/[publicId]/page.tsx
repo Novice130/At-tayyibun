@@ -11,7 +11,7 @@ import { useRequireSession } from '@/lib/hooks';
 import { Navbar } from '@/components/Navbar';
 import { ProfileSafetyActions } from '@/components/profile/ProfileSafetyActions';
 import { PhoneVerifiedBadge } from '@/components/profile/PhoneVerifiedBadge';
-import { formatPlace, memberDisplayName } from '@/lib/format';
+import { formatGender, formatPlace, memberDisplayName } from '@/lib/format';
 
 interface ProfileData {
   publicId: string;
@@ -165,7 +165,7 @@ export default function ProfileDetailPage() {
 
   // Same rows, same order as the owner's own Details card on /profile.
   const details = [
-    ['Gender', biodataValue(profile.gender)] as const,
+    ['Gender', formatGender(profile.gender)] as const,
     ['Ethnicity', biodataValue(profile.ethnicity)] as const,
     ...BIODATA_LABELS.map(([key, label]) => [label, biodataValue(profile.biodata?.[key])] as const),
   ].filter((row): row is readonly [string, string] => row[1] !== null);

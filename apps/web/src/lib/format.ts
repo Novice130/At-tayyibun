@@ -25,6 +25,12 @@ function titleCase(value: string): string {
   return value.trim().split(/\s+/).map(titleCaseWord).join(' ');
 }
 
+/** "MALE" -> "Male", "FEMALE" -> "Female"; anything else Title Cased; empty becomes null. */
+export function formatGender(gender: string | null | undefined): string | null {
+  if (typeof gender !== 'string') return null;
+  return titleCase(gender.toLowerCase()) || null;
+}
+
 /** City in Title Case with whitespace collapsed; empty becomes null. */
 export function formatCity(city: string | null | undefined): string | null {
   if (typeof city !== 'string') return null;

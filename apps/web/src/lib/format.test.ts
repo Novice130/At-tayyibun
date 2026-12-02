@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatPlace, memberDisplayName } from './format';
+import { formatGender, formatPlace, memberDisplayName } from './format';
 
 test('formatPlace', () => {
   assert.equal(formatPlace('lorton', 'va'), 'Lorton, VA');
@@ -23,4 +23,13 @@ test('memberDisplayName', () => {
   assert.equal(memberDisplayName({ firstName: null }), 'Member');
   assert.equal(memberDisplayName(null), 'Member');
   assert.equal(memberDisplayName(undefined), 'Member');
+});
+
+test('formatGender', () => {
+  assert.equal(formatGender('MALE'), 'Male');
+  assert.equal(formatGender('FEMALE'), 'Female');
+  assert.equal(formatGender('female'), 'Female');
+  assert.equal(formatGender(''), null);
+  assert.equal(formatGender(null), null);
+  assert.equal(formatGender(undefined), null);
 });

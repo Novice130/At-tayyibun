@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Loader, Heart, User, MapPin, Shield } from 'lucide-react';
 import { api } from '@/lib/api';
+import { formatGender } from '@/lib/format';
 import { useRequireSession } from '@/lib/hooks';
 import { Navbar } from '@/components/Navbar';
 import { BlockedMembers } from '@/components/profile/BlockedMembers';
@@ -129,8 +130,10 @@ export default function ProfilePage() {
               </div>
               <div className="flex-1 text-center md:text-left">
                 <h1 className="font-heading text-3xl font-bold mb-2 flex items-center justify-center md:justify-start gap-2 flex-wrap">
-                  {[user?.profile?.firstName, user?.profile?.lastName].filter(Boolean).join(' ')}
-                  {user?.profile?.age ? <span className="text-secondary font-normal">, {user.profile.age}</span> : null}
+                  <span>
+                    {[user?.profile?.firstName, user?.profile?.lastName].filter(Boolean).join(' ')}
+                    {user?.profile?.age ? <span className="text-secondary font-normal">, {user.profile.age}</span> : null}
+                  </span>
                   {user?.isVerified && <Shield className="w-5 h-5 text-green-500" />}
                 </h1>
                 <div className="flex flex-wrap justify-center md:justify-start gap-4" style={{ color: 'var(--color-text-secondary)' }}>
@@ -169,7 +172,7 @@ export default function ProfilePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 <div>
                   <label className="text-xs uppercase" style={{ color: 'var(--color-text-muted)' }}>Gender</label>
-                  <p className="font-medium" style={{ color: 'var(--color-text)' }}>{user?.profile?.gender}</p>
+                  <p className="font-medium" style={{ color: 'var(--color-text)' }}>{formatGender(user?.profile?.gender)}</p>
                 </div>
                 <div>
                   <label className="text-xs uppercase" style={{ color: 'var(--color-text-muted)' }}>Ethnicity</label>
