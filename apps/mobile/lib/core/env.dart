@@ -30,3 +30,11 @@ enum AppEnv {
 
 /// The environment of the running build.
 final AppEnv kAppEnv = AppEnv.fromFlavor(appFlavor);
+
+/// Build for store screenshots: `--dart-define=STORE_SCREENSHOTS=true`.
+///
+/// Never asks for notification permission (the iOS system prompt covers the
+/// first screen after sign-in, and a simulator can't dismiss it from a script)
+/// and drops the dev app's STAGING banner, so screenshots can be taken on the
+/// dev app against staging's made-up profiles. Off in every normal build.
+const bool kStoreScreenshots = bool.fromEnvironment('STORE_SCREENSHOTS');

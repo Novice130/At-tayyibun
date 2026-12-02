@@ -119,7 +119,7 @@ class _AtTayyibunAppState extends ConsumerState<AtTayyibunApp>
     bool ready(AuthState? s) => s != null && s.isSignedIn && !s.needsPhone;
 
     if (ready(next) && !ready(previous)) {
-      unawaited(push.start());
+      unawaited(push.start(prompt: !kStoreScreenshots));
       // The notification that launched the app, opened once signed in.
       final location = await push.takeInitialLocation();
       if (location != null && mounted) ref.read(routerProvider).go(location);
@@ -142,7 +142,7 @@ class _AtTayyibunAppState extends ConsumerState<AtTayyibunApp>
       routerConfig: ref.watch(routerProvider),
       // The dev app looks identical otherwise; this keeps testers and
       // screenshots from mistaking staging for the real thing.
-      builder: kAppEnv == AppEnv.dev
+      builder: kAppEnv == AppEnv.dev && !kStoreScreenshots
           ? (context, child) => Banner(
                 message: 'STAGING',
                 location: BannerLocation.topEnd,

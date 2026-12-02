@@ -101,6 +101,42 @@ Pass `--dart-define=SENTRY_DSN=...` to enable Sentry, and optionally
 
 `docs/store-submission.md` lists the inputs for the store forms.
 
+### Store screenshots
+
+Take them on the dev app against staging, never on production: production
+browse shows real members. `--dart-define=STORE_SCREENSHOTS=true` skips the
+notification permission prompt (iOS shows it over the first screen after
+sign-in and a simulator script can't dismiss it) and hides the STAGING banner.
+
+`integration_test/store_screenshots_test.dart` signs in and walks welcome →
+browse → a profile (sending it a contact request) → requests (outgoing) → my
+profile. At each screen it prints `SHOT:<name>` and holds still; a script
+watching the output takes the screenshot, so the status bar is included:
+
+```sh
+export SIMCTL_CHILD_TZ=UTC   # see note below
+xcrun simctl status_bar <udid> override --time 9:41 --batteryState charged --batteryLevel 100
+flutter test integration_test/store_screenshots_test.dart -d <udid> --flavor dev \
+  --dart-define=STORE_SCREENSHOTS=true \
+  --dart-define=SHOT_EMAIL=<seed account> --dart-define=SHOT_PASSWORD=<password> | tee run.log
+# on each SHOT:<name> line:  xcrun simctl io <udid> screenshot <name>.png
+# Android:                  adb exec-out screencap -p > <name>.png
+```
+
+- Accounts: staging seed users (`*@example.com`, made-up profiles). The
+  screenshot accounts and their password are in
+  `docs/screenshot-accounts.local.md` (gitignored). Cancel the account's
+  pending outgoing request before a run, or browse shows a "pending request"
+  banner.
+- Sizes: App Store iPhone 6.9" (iPhone 17 Pro Max simulator) and iPad 13"
+  (iPad Pro 13-inch simulator). Play phone screenshots may not be longer than
+  2:1, so set the emulator to 16:9 first: `adb shell wm size 1080x1920`. Clean
+  status bar on Android: SystemUI demo mode (`com.android.systemui.demo`).
+- Timezone: the API sends request times without a zone, and the app reads
+  them as local time, so "just now" shows as "5h ago" off UTC. Run the app in
+  UTC (`SIMCTL_CHILD_TZ=UTC`; Android emulator: `adb root` then
+  `adb shell setprop persist.sys.timezone Etc/UTC`) until that is fixed.
+
 ## Dev app
 
 "At-Tayyibun Dev" is the same app pointed at staging, so changes can be tried
