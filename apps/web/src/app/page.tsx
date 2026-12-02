@@ -352,6 +352,7 @@ export default async function HomePage() {
             {/* Links */}
             <div className="flex flex-wrap justify-center gap-6 text-sm" style={{ color: 'var(--color-text-secondary)' }}>
               <Link href="/about" className="hover:opacity-80 transition">Our Story</Link>
+              <Link href="/download" className="hover:opacity-80 transition">Get the App</Link>
               <Link href="/privacy" className="hover:opacity-80 transition">Privacy Policy</Link>
               <Link href="/terms" className="hover:opacity-80 transition">Terms of Use</Link>
               <Link href="/contact" className="hover:opacity-80 transition">Support</Link>
