@@ -161,6 +161,8 @@ export default function ProfileSetupPage() {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [hydrating, setHydrating] = useState(true);
+  // A member who finished the wizard before is editing, not completing.
+  const [editing, setEditing] = useState(false);
   // Phone-first signups arrive holding a placeholder address. A real one is
   // required before they can use the app — it is where every proposal update
   // is sent — so it is collected here, in step 0, alongside the other basics.
@@ -258,6 +260,7 @@ export default function ProfileSetupPage() {
         // profileComplete can be false for members who finished the wizard
         // before marital status was required, so a saved bio also counts.
         const wizardDoneBefore = p.profileComplete || !!p.bio;
+        setEditing(wizardDoneBefore);
         setForm(f => ({
           ...f,
           firstName: p.firstName || f.firstName,
@@ -475,7 +478,7 @@ export default function ProfileSetupPage() {
             <span className="font-heading font-bold text-gradient-gold hidden sm:block">At-Tayyibun</span>
           </Link>
           <span style={{ color: 'var(--color-border)' }}>·</span>
-          <span className="text-sm font-medium" style={{ color: 'var(--color-text-secondary)' }}>Complete Your Profile</span>
+          <span className="text-sm font-medium" style={{ color: 'var(--color-text-secondary)' }}>{editing ? 'Edit Your Profile' : 'Complete Your Profile'}</span>
         </div>
       </div>
 
