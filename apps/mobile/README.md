@@ -101,6 +101,24 @@ Pass `--dart-define=SENTRY_DSN=...` to enable Sentry, and optionally
 
 `docs/store-submission.md` lists the inputs for the store forms.
 
+### Store screenshots
+
+Take them on the dev app against staging, never on production: production
+browse shows real members. Build with `STORE_SCREENSHOTS`, which skips the
+notification permission prompt (iOS shows it over the first screen after
+sign-in and a simulator script can't dismiss it) and hides the STAGING banner:
+
+```sh
+flutter build ios --simulator --flavor dev --debug --dart-define=STORE_SCREENSHOTS=true
+xcrun simctl install <udid> build/ios/iphonesimulator/Runner.app
+xcrun simctl launch <udid> com.attayyibun.attayyibun.dev
+xcrun simctl io <udid> screenshot shot.png
+```
+
+Sign in with one of staging's seed accounts (`*@example.com`, made-up
+profiles). App Store sizes: iPhone 6.9" (iPhone 17 Pro Max simulator) and
+iPad 13" (iPad Pro 13-inch simulator).
+
 ## Dev app
 
 "At-Tayyibun Dev" is the same app pointed at staging, so changes can be tried
