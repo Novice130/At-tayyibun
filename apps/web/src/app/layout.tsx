@@ -46,6 +46,10 @@ export default async function RootLayout({
   // could not carry this request's nonce. Browsers blank the nonce attribute
   // after load, hence suppressHydrationWarning on the scripts.
   const nonce = (await headers()).get('x-nonce') ?? undefined;
+  // Cloudflare Web Analytics (real visitors' page speed, no cookies). Read at
+  // request time, so setting CF_WEB_ANALYTICS_TOKEN in web.env needs only a
+  // restart. Cloudflare's automatic injection never reached these pages.
+  const cfBeaconToken = process.env.CF_WEB_ANALYTICS_TOKEN?.trim();
 
   return (
     <html lang="en" className="light" suppressHydrationWarning>
@@ -95,6 +99,15 @@ export default async function RootLayout({
             }),
           }}
         />
+        {cfBeaconToken ? (
+          <script
+            nonce={nonce}
+            suppressHydrationWarning
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+          />
+        ) : null}
       </head>
       <body className="min-h-screen" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
         <a

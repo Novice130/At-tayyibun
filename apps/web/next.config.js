@@ -68,7 +68,7 @@ const nextConfig = {
 const sentryAuthToken = process.env.SENTRY_AUTH_TOKEN;
 
 module.exports = withSentryConfig(nextConfig, {
-  org: 'learnnovicecom',
+  org: 'learnnovicecom-h5',
   project: process.env.SENTRY_PROJECT || 'attayyibun-web',
   authToken: sentryAuthToken,
   silent: !process.env.CI,

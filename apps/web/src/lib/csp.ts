@@ -104,6 +104,8 @@ export function buildCsp(opts: CspOptions): CspHeader {
       'https://www.google.com/recaptcha/',
       'https://www.gstatic.com/recaptcha/',
       'https://appleid.cdn-apple.com',
+      // Cloudflare Web Analytics beacon (nonced in layout.tsx).
+      'https://static.cloudflareinsights.com',
     ].join(' '),
     // 'unsafe-inline' stays for styles: React style={{}} props, Next's and
     // sonner's injected <style> tags, and reCAPTCHA all need it. A nonce here
@@ -126,6 +128,8 @@ export function buildCsp(opts: CspOptions): CspHeader {
       'https://firebaseinstallations.googleapis.com',
       'https://www.googleapis.com',
       'https://www.google.com',
+      // Cloudflare Web Analytics posts page timings here.
+      'https://cloudflareinsights.com',
       ...(sentryOrigin ? [sentryOrigin] : []),
     ].join(' '),
     // reCAPTCHA, the Firebase auth handler, and the Google/Apple sign-in pages.

@@ -173,3 +173,11 @@ describe("generateNonce", () => {
     assert.notEqual(a, b);
   });
 });
+
+describe("buildCsp Cloudflare Web Analytics", () => {
+  it("allows the beacon script and its reporting endpoint", () => {
+    const { value } = buildCsp({ nonce: NONCE, isDev: false });
+    assert.ok(directive(value, "script-src").includes("https://static.cloudflareinsights.com"));
+    assert.ok(directive(value, "connect-src").includes("https://cloudflareinsights.com"));
+  });
+});
