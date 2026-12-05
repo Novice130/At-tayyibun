@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { Smartphone, Clock } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 
-// The apps ship only through the stores. Set PLAY_STORE_URL once the Google
-// Play listing is live; until then the Android card says it is coming soon.
+// The apps ship only through the stores. Set PLAY_STORE_URL to null to show
+// the Android card as "coming soon" instead.
 const APP_STORE_URL = 'https://apps.apple.com/app/id6805307609';
-const PLAY_STORE_URL: string | null = null;
+const PLAY_STORE_URL: string | null =
+  'https://play.google.com/store/apps/details?id=com.attayyibun.at_tayyibun';
 
 export const metadata: Metadata = {
   title: 'Get the app | At-Tayyibun',
