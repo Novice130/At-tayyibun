@@ -14,6 +14,8 @@ set -e
 #   APPLE_ISSUER_ID   App Store Connect Issuer ID (default below)
 #   ASC_API_KEY_ID    App Store Connect API Key ID (default: T479RMTYDJ)
 #   ASC_API_KEY_PATH  Path to that key's .p8 (default: <repo>/AuthKey_<id>.p8)
+#   SENTRY_DSN        attayyibun-mobile DSN (Sentry > Project > Client Keys). Unset
+#                     builds without crash reporting. Environment follows the flavor.
 # ==============================================================================
 
 KEY_ID="${ASC_API_KEY_ID:-T479RMTYDJ}"
@@ -49,6 +51,16 @@ case "$FLAVOR" in
   *)    echo "❌ Error: --flavor must be prod or dev (got '$FLAVOR')."; exit 1 ;;
 esac
 echo "🏷  Flavor: $FLAVOR"
+
+# Crash reporting (lib/core/crash_reporting.dart): compiled in only when a DSN is given.
+SENTRY_DEFINES=()
+if [ -n "${SENTRY_DSN:-}" ]; then
+  [ "$FLAVOR" = prod ] && SENTRY_ENV=production || SENTRY_ENV=staging
+  SENTRY_DEFINES=(--dart-define=SENTRY_DSN="$SENTRY_DSN" --dart-define=SENTRY_ENVIRONMENT="$SENTRY_ENV")
+  echo "🛰  Sentry crash reporting ON ($SENTRY_ENV)"
+else
+  echo "⚠️  SENTRY_DSN not set: building WITHOUT crash reporting"
+fi
 EXPORT_DIR="$PROJECT_ROOT/build/ios/ipa-export"
 
 # Ensure the API key is in Apple's expected location
@@ -78,7 +90,7 @@ if [ "$SKIP_BUILD" = false ]; then
   rm -rf "$ARCHIVE"
 
   # The web client id for Google sign-in comes from the flavor (lib/core/constants.dart).
-  flutter build ipa --release --flavor "$FLAVOR" || true
+  flutter build ipa --release --flavor "$FLAVOR" "${SENTRY_DEFINES[@]}" || true
 
   if [ ! -d "$ARCHIVE" ]; then
     echo "❌ Error: the build produced no archive — see the flutter build output above."
