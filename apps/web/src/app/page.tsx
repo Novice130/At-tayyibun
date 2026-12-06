@@ -2,10 +2,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { Heart, Shield, Users, Clock, ChevronRight, Star, Quote, Lock, Sparkles } from 'lucide-react';
+import { Heart, Shield, Users, Clock, ChevronRight, Star, Quote, Lock, Sparkles, Smartphone } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { auth } from '@/lib/auth';
 import { pageMetadata } from '@/lib/seo';
+import { StoreBadges } from '@/components/app-download/StoreBadges';
+import { PhoneMockup } from '@/components/app-download/PhoneMockup';
 
 export const metadata = pageMetadata({
   path: '/',
@@ -162,6 +164,16 @@ export default async function HomePage() {
                   <span>Guardian-Led</span>
                 </div>
               </div>
+
+              <Link
+                href="/download"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold hover:opacity-80 transition"
+                style={{ color: 'var(--color-gold-500)' }}
+              >
+                <Smartphone className="w-4 h-4" />
+                Get the app for iPhone and Android
+                <ChevronRight className="w-4 h-4" />
+              </Link>
             </div>
 
             {/* Right: Hero Image */}
@@ -317,8 +329,54 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ============ GET THE APP ============ */}
+      <section className="py-24 overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+          <div className="text-center lg:text-left">
+            <p className="text-sm font-medium uppercase tracking-widest mb-3" style={{ color: 'var(--color-gold-500)' }}>
+              iPhone &middot; iPad &middot; Android
+            </p>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold mb-4" style={{ color: 'var(--color-text)' }}>
+              Take At-Tayyibun <span className="text-gradient-gold">with you</span>
+            </h2>
+            <p className="mb-8 max-w-xl mx-auto lg:mx-0" style={{ color: 'var(--color-text-secondary)' }}>
+              Browse profiles and answer contact requests from your phone. Same account,
+              same privacy rules as the website.
+            </p>
+            <StoreBadges className="justify-center lg:justify-start" />
+            <Link
+              href="/download"
+              className="inline-flex items-center mt-6 text-sm font-semibold hover:opacity-80 transition"
+              style={{ color: 'var(--color-gold-500)' }}
+            >
+              More about the app
+              <ChevronRight className="w-4 h-4 ml-1" />
+            </Link>
+          </div>
+
+          <div className="relative flex justify-center">
+            <div
+              className="absolute inset-0 blur-3xl opacity-20 pointer-events-none"
+              style={{ background: 'radial-gradient(circle at center, var(--color-gold-500) 0%, transparent 60%)' }}
+            />
+            <div className="relative flex items-end">
+              <PhoneMockup
+                src="/app/requests.webp"
+                alt="Contact requests in the At-Tayyibun app"
+                className="hidden sm:block w-48 lg:w-52 -mr-12 mb-8 -rotate-6"
+              />
+              <PhoneMockup
+                src="/app/browse.webp"
+                alt="Browsing profiles in the At-Tayyibun app"
+                className="w-56 lg:w-64 z-10"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ============ CTA SECTION ============ */}
-      <section className="py-24">
+      <section className="py-24" style={{ backgroundColor: 'var(--color-surface)' }}>
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="font-heading text-3xl sm:text-4xl font-bold mb-6" style={{ color: 'var(--color-text)' }}>
             Begin Your Search Today
