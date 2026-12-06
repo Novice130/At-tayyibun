@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
-import { Smartphone, Clock } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Search, Send, ShieldCheck, ChevronRight } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
-
-// The apps ship only through the stores. Set PLAY_STORE_URL to null to show
-// the Android card as "coming soon" instead.
-const APP_STORE_URL = 'https://apps.apple.com/app/id6805307609';
-const PLAY_STORE_URL: string | null =
-  'https://play.google.com/store/apps/details?id=com.attayyibun.at_tayyibun';
+import {
+  AppleLogo,
+  PlayLogo,
+  StoreBadges,
+  APP_STORE_URL,
+  PLAY_STORE_URL,
+} from '@/components/app-download/StoreBadges';
+import { PhoneMockup } from '@/components/app-download/PhoneMockup';
 
 export const metadata: Metadata = {
   title: 'Get the app | At-Tayyibun',
@@ -14,88 +18,147 @@ export const metadata: Metadata = {
     'Get the At-Tayyibun app for iPhone, iPad and Android to browse profiles and manage contact requests from your phone.',
 };
 
-function AppleLogo() {
-  return (
-    <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M17.05 12.54c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.87-.76-1.48.02-2.84.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.86 5.6c.6-.74 1.01-1.76.9-2.78-.87.04-1.93.58-2.56 1.31-.56.65-1.06 1.7-.93 2.7.97.08 1.97-.5 2.59-1.23z" />
-    </svg>
-  );
-}
+const highlights = [
+  {
+    icon: Search,
+    title: 'Browse profiles',
+    text: 'Search and filter profiles, wherever you are.',
+  },
+  {
+    icon: Send,
+    title: 'Send and answer requests',
+    text: 'Incoming and outgoing contact requests, all in one place.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Same privacy as the website',
+    text: 'Cartoon avatars only. Contact details are shared only when you approve.',
+  },
+];
 
-function PlayLogo() {
-  return (
-    <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11.1 11.3l2.6 2.6-11.2 6.4c-.4.2-.9.3-1.2.1l9.8-9.1zm0-2.2L4.9 1.8c.3-.2.8-.1 1.2.1l11.2 6.4-2.6 2.6zm3.8.2l-2.8 2.9 2.8 2.9 3.1-1.8c.9-.5.9-1.7 0-2.2l-3.1-1.8z" />
-    </svg>
-  );
-}
+const qrCodes = [
+  { name: 'App Store', device: 'iPhone and iPad', href: APP_STORE_URL, qr: '/app/qr-app-store.svg', Logo: AppleLogo },
+  { name: 'Google Play', device: 'Android phones', href: PLAY_STORE_URL, qr: '/app/qr-google-play.svg', Logo: PlayLogo },
+];
 
 export default function DownloadPage() {
   return (
     <div className="min-h-screen">
       <Navbar />
 
-      <section className="pt-32 pb-16">
-        <div className="max-w-3xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <div
-              className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6"
-              style={{ background: 'var(--color-gold-100)' }}
-            >
-              <Smartphone className="w-8 h-8" style={{ color: 'var(--color-gold-500)' }} />
-            </div>
-            <h1 className="font-heading text-4xl sm:text-5xl font-bold mb-4">
-              Get the <span className="text-gradient-gold">app</span>
+      {/* ============ HERO ============ */}
+      <section className="relative overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28">
+        <div
+          className="absolute -top-24 right-0 w-[36rem] h-[36rem] rounded-full opacity-20 pointer-events-none"
+          style={{ background: 'radial-gradient(circle, var(--color-gold-500) 0%, transparent 70%)' }}
+        />
+
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+          <div className="animate-fade-in text-center lg:text-left">
+            <p className="text-sm font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--color-gold-500)' }}>
+              iPhone &middot; iPad &middot; Android
+            </p>
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6" style={{ color: 'var(--color-text)' }}>
+              At-Tayyibun,{' '}
+              <span className="font-serif italic text-gradient-gold">in your pocket</span>
             </h1>
-            <p className="text-lg max-w-xl mx-auto" style={{ color: 'var(--color-text-secondary)' }}>
-              Browse profiles and manage contact requests from your phone. Same
-              account, same privacy rules as the website.
+            <p className="text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
+              Browse profiles and manage contact requests from your phone. Free to
+              download. Sign in with the same account you use on the website.
+            </p>
+
+            <StoreBadges className="justify-center lg:justify-start" />
+
+            <p className="mt-4 text-xs" style={{ color: 'var(--color-text-muted)' }}>
+              iOS 15 or later &middot; Android 7.0 or later
+            </p>
+
+            <ul className="mt-10 space-y-5 max-w-md mx-auto lg:mx-0 text-left">
+              {highlights.map((h) => (
+                <li key={h.title} className="flex gap-4">
+                  <span
+                    className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center"
+                    style={{ backgroundColor: 'var(--color-gold-100)' }}
+                  >
+                    <h.icon className="w-5 h-5" style={{ color: 'var(--color-gold-500)' }} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block font-semibold" style={{ color: 'var(--color-text)' }}>{h.title}</span>
+                    <span className="block text-sm" style={{ color: 'var(--color-text-secondary)' }}>{h.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Phones */}
+          <div className="relative flex justify-center animate-slide-up">
+            <div
+              className="absolute inset-0 blur-3xl opacity-25 pointer-events-none"
+              style={{ background: 'radial-gradient(circle at center, var(--color-gold-500) 0%, transparent 60%)' }}
+            />
+            <div className="relative flex items-end">
+              <PhoneMockup
+                src="/app/welcome.webp"
+                alt="At-Tayyibun app welcome screen"
+                className="hidden sm:block w-56 lg:w-60 -mr-16 mb-10 -rotate-6 opacity-95"
+              />
+              <PhoneMockup
+                src="/app/browse.webp"
+                alt="Browsing profiles in the At-Tayyibun app"
+                className="w-60 lg:w-72 z-10"
+                priority
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ QR CODES (computers only) ============ */}
+      <section className="hidden md:block py-20" style={{ backgroundColor: 'var(--color-surface)' }}>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="font-heading text-3xl font-bold mb-3" style={{ color: 'var(--color-text)' }}>
+              On a computer?
+            </h2>
+            <p style={{ color: 'var(--color-text-secondary)' }}>
+              Point your phone&apos;s camera at the code for your phone.
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div className="card p-8 text-center">
+          <div className="grid grid-cols-2 gap-8 max-w-2xl mx-auto">
+            {qrCodes.map((q) => (
               <a
-                href={APP_STORE_URL}
-                className="btn-primary w-full"
+                key={q.name}
+                href={q.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="card card-hover p-8 flex flex-col items-center text-center"
               >
-                <AppleLogo />
-                App Store
-              </a>
-              <p className="mt-4 text-sm" style={{ color: 'var(--color-text-muted)' }}>
-                iPhone and iPad &middot; iOS 15 and above
-              </p>
-            </div>
-
-            <div className="card p-8 text-center">
-              {PLAY_STORE_URL ? (
-                <a
-                  href={PLAY_STORE_URL}
-                  className="btn-primary w-full"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <PlayLogo />
-                  Google Play
-                </a>
-              ) : (
-                <span className="btn-secondary w-full cursor-default" aria-disabled="true">
-                  <Clock className="w-5 h-5 mr-2" />
-                  Google Play: coming soon
+                <div className="rounded-2xl bg-white p-4 ring-1 ring-black/5">
+                  <Image src={q.qr} alt={`QR code for At-Tayyibun on ${q.name}`} width={160} height={160} unoptimized />
+                </div>
+                <span className="mt-6 flex items-center gap-2 font-semibold" style={{ color: 'var(--color-text)' }}>
+                  <q.Logo className="w-5 h-5" />
+                  {q.name}
                 </span>
-              )}
-              <p className="mt-4 text-sm" style={{ color: 'var(--color-text-muted)' }}>
-                Android 7.0 and above
-              </p>
-            </div>
+                <span className="text-sm" style={{ color: 'var(--color-text-muted)' }}>{q.device}</span>
+              </a>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <p className="mt-8 text-sm text-center" style={{ color: 'var(--color-text-muted)' }}>
-            Sign in with the same account you use on this website. Everything also
-            works here in your browser.
+      {/* ============ BROWSER FALLBACK ============ */}
+      <section className="py-16">
+        <div className="max-w-2xl mx-auto px-4 text-center">
+          <p style={{ color: 'var(--color-text-secondary)' }}>
+            Prefer not to install anything? Everything in the app also works here in your browser.
           </p>
+          <Link href="/signup" className="inline-flex items-center mt-4 font-semibold hover:opacity-80 transition" style={{ color: 'var(--color-gold-500)' }}>
+            Create an account on the website
+            <ChevronRight className="w-4 h-4 ml-1" />
+          </Link>
         </div>
       </section>
     </div>
